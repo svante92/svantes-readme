@@ -1,0 +1,36 @@
+---
+import { AUTHOR, GITHUB_URL, LINKEDIN_URL } from '../consts';
+import { url } from '../utils';
+
+const today = new Date();
+---
+
+<footer>
+	&copy; {today.getFullYear()} {AUTHOR}.
+	<div class="social-links">
+		<a href={url('/rss.xml')}>RSS</a>
+		<a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
+		<a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>
+	</div>
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 6em 1em;
+		border-top: 1px solid rgb(var(--gray-light));
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+	.social-links {
+		display: flex;
+		justify-content: center;
+		gap: 1em;
+		margin-top: 1em;
+	}
+	.social-links a {
+		text-decoration: none;
+		color: rgb(var(--gray));
+	}
+	.social-links a:hover {
+		color: rgb(var(--gray-dark));
+	}
+</style>

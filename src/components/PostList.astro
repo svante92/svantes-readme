@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES } from '../consts';
+import { url } from '../utils';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 && <p class="empty">No posts here yet.</p>}
+<ul class="post-list">
+	{
+		posts.map((post) => (
+			<li>
+				<a class="title" href={url(`/blog/${post.id}/`)}>
+					{post.data.title}
+					{post.data.draft && <span class="draft">draft</span>}
+				</a>
+				<p class="meta">
+					<FormattedDate date={post.data.pubDate} />
+					{' · '}
+					<a href={url(`/category/${post.data.category}/`)}>{CATEGORIES[post.data.category].label}</a>
+				</p>
+				<p class="description">{post.data.description}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.post-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.post-list li {
+		margin-bottom: 2em;
+	}
+	.title {
+		font-size: 1.4em;
+		font-weight: 700;
+		color: rgb(var(--black));
+		text-decoration: none;
+	}
+	.title:hover {
+		color: var(--accent);
+	}
+	.meta {
+		margin: 0.25em 0;
+		color: rgb(var(--gray));
+		font-size: 0.9em;
+	}
+	.description {
+		margin: 0.25em 0 0;
+	}
+	.draft {
+		margin-left: 0.5em;
+		padding: 0.1em 0.4em;
+		border-radius: 4px;
+		background: #fde68a;
+		color: #1f2937;
+		font-size: 0.6em;
+		vertical-align: middle;
+		text-transform: uppercase;
+	}
+	.empty {
+		color: rgb(var(--gray));
+	}
+</style>

@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../components/PageLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import { getPosts, slugify } from '../../utils';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag: slugify(tag) },
+		props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+	}));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<PageLayout title={`#${tag} | ${SITE_TITLE}`} description={`Posts tagged ${tag}.`}>
+	<h1>Posts tagged “{tag}”</h1>
+	<PostList posts={posts} />
+</PageLayout>

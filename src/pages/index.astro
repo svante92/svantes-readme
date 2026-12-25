@@ -1,0 +1,120 @@
+---
+import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
+import PageLayout from '../components/PageLayout.astro';
+import PostList from '../components/PostList.astro';
+import { CATEGORIES, GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPosts, url } from '../utils';
+
+const recent = (await getPosts()).slice(0, 5);
+---
+
+<PageLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro" slot="hero">
+		<div class="intro-inner">
+			<Avatar />
+			<div>
+			<h1>Hi, I'm Svante.</h1>
+			<p>
+				I'm an M.S. student in Computer Science at UC San Diego, with a focus on computer
+				systems. Before that, I earned my B.S. in Computer Engineering at UC Santa Cruz.
+			</p>
+			<p>
+				Outside of school, I play ice hockey on the UCSD club team and golf whenever I can.
+			</p>
+			<p>
+				This is where I write about my life, graduate school, and tech. <a href={url('/about/')}
+					>More about me →</a
+				>
+			</p>
+			<div class="profile-links">
+				<a class="button" href={GITHUB_URL} target="_blank" rel="noopener">
+					<Icon name="github" size={18} /> GitHub
+				</a>
+				<a class="button" href={LINKEDIN_URL} target="_blank" rel="noopener">
+					<Icon name="linkedin" size={18} /> LinkedIn
+				</a>
+			</div>
+			</div>
+		</div>
+	</section>
+
+	<h2>Recent posts</h2>
+	<PostList posts={recent} />
+	<p><a href={url('/blog/')}>All posts →</a></p>
+
+	<h2>Browse by topic</h2>
+	<ul>
+		{
+			Object.entries(CATEGORIES).map(([key, { label, description }]) => (
+				<li>
+					<a href={url(`/category/${key}/`)}>{label}</a>: {description}
+				</li>
+			))
+		}
+	</ul>
+</PageLayout>
+
+<style>
+	/* Full-width band under the header, tinted with the accent blue */
+	.intro {
+		background: linear-gradient(
+				135deg,
+				rgba(138, 180, 255, 0.16),
+				rgba(138, 180, 255, 0.04) 60%
+			),
+			rgb(var(--surface));
+		border-bottom: 1px solid rgba(138, 180, 255, 0.25);
+	}
+	/* Content lines up with the main column below */
+	.intro-inner {
+		display: flex;
+		align-items: center;
+		gap: 2em;
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: auto;
+		padding: 3em 1em;
+	}
+	.intro h1 {
+		font-size: 2.2em;
+	}
+	.intro p {
+		margin: 0 0 0.5em;
+	}
+	.profile-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75em;
+		margin-top: 1em;
+	}
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		padding: 0.35em 0.9em;
+		border: 1px solid rgba(138, 180, 255, 0.4);
+		border-radius: 999px;
+		background: rgba(138, 180, 255, 0.08);
+		color: rgb(var(--black));
+		font-size: 0.85em;
+		text-decoration: none;
+		transition: background 0.15s ease, border-color 0.15s ease;
+	}
+	.button:hover {
+		background: rgba(138, 180, 255, 0.2);
+		border-color: var(--accent);
+		color: rgb(var(--black));
+	}
+	@media (max-width: 720px) {
+		.profile-links {
+			justify-content: center;
+		}
+		.intro-inner {
+			flex-direction: column;
+			text-align: center;
+			gap: 1em;
+			padding: 2em 1em;
+		}
+	}
+</style>

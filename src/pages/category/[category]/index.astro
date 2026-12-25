@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../../components/PageLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { CATEGORIES, type Category, SITE_TITLE } from '../../../consts';
+import { getPosts, url } from '../../../utils';
+
+export function getStaticPaths() {
+	return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as Category;
+const { label, description } = CATEGORIES[category];
+const posts = (await getPosts()).filter((p) => p.data.category === category);
+---
+
+<PageLayout title={`${label} | ${SITE_TITLE}`} description={description}>
+	<h1>{label}</h1>
+	<p>{description} <a href={url(`/category/${category}/rss.xml`)}>RSS for this topic</a>.</p>
+	<PostList posts={posts} />
+</PageLayout>

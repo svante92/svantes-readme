@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../components/PageLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import { getPosts, slugify, url } from '../../utils';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<PageLayout title={`Blog | ${SITE_TITLE}`} description="All posts.">
+	<h1>All posts</h1>
+	<PostList posts={posts} />
+	{
+		tags.length > 0 && (
+			<p>
+				Tags:{' '}
+				{tags.map((tag, i) => (
+					<>
+						{i > 0 && ', '}
+						<a href={url(`/tags/${slugify(tag)}/`)}>{tag}</a>
+					</>
+				))}
+			</p>
+		)
+	}
+</PageLayout>

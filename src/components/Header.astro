@@ -1,0 +1,102 @@
+---
+import { CATEGORIES, GITHUB_URL, LINKEDIN_URL, SITE_TITLE } from '../consts';
+import { url } from '../utils';
+import HeaderLink from './HeaderLink.astro';
+import Icon from './Icon.astro';
+---
+
+<header>
+	<nav>
+		<h2>
+			<a href={url('/')}>{SITE_TITLE}</a>
+		</h2>
+		<div class="internal-links">
+			<HeaderLink href={url('/')}>Home</HeaderLink>
+			<HeaderLink href={url('/blog/')}>Blog</HeaderLink>
+			{
+				Object.entries(CATEGORIES).map(([key, { label }]) => (
+					<HeaderLink href={url(`/category/${key}/`)}>{label}</HeaderLink>
+				))
+			}
+			<HeaderLink href={url('/about/')}>About</HeaderLink>
+		</div>
+		<div class="social-links">
+			<a href={url('/rss.xml')}>
+				<span class="sr-only">RSS feed</span>
+				<Icon name="rss" />
+			</a>
+			<a href={GITHUB_URL} target="_blank" rel="noopener">
+				<span class="sr-only">GitHub</span>
+				<Icon name="github" />
+			</a>
+			<a href={LINKEDIN_URL} target="_blank" rel="noopener">
+				<span class="sr-only">LinkedIn</span>
+				<Icon name="linkedin" />
+			</a>
+		</div>
+	</nav>
+</header>
+<style>
+	header {
+		margin: 0;
+		padding: 0 1em;
+		background: rgb(var(--surface));
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.6em;
+		letter-spacing: -0.01em;
+	}
+
+	nav h2 a,
+	nav h2 a.active {
+		display: inline-block;
+		/* em units here scale with the larger title font, so keep padding small */
+		padding: 0.35em 0.3em;
+		color: rgb(var(--black));
+		text-decoration: none;
+	}
+	nav h2 a:hover {
+		color: var(--accent);
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.internal-links {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	nav a {
+		padding: 1em 0.5em;
+		color: rgb(var(--gray-dark));
+		border-bottom: 4px solid transparent;
+		text-decoration: none;
+	}
+	nav a:hover {
+		color: rgb(var(--black));
+	}
+	nav a.active {
+		text-decoration: none;
+		color: rgb(var(--black));
+		border-bottom-color: var(--accent);
+	}
+	.social-links,
+	.social-links a {
+		display: flex;
+	}
+	.social-links {
+		gap: 0.25em;
+	}
+	.social-links a {
+		padding: 1em 0.35em;
+	}
+	@media (max-width: 720px) {
+		.social-links {
+			display: none;
+		}
+	}
+</style>
